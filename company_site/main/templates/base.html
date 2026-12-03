@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CardioNeuro Pulse — Центр кардиологии и нейрохирургии{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'home' %}" class="logo">CardioNeuro Pulse</a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="{% if active_page == 'home' %}active{% endif %}">Главная</a>
+                <a href="{% url 'news' %}" class="{% if active_page == 'news' %}active{% endif %}">Новости</a>
+                <a href="{% url 'management' %}" class="{% if active_page == 'management' %}active{% endif %}">Руководство</a>
+                <a href="{% url 'about' %}" class="{% if active_page == 'about' %}active{% endif %}">О центре</a>
+                <a href="{% url 'contacts' %}" class="{% if active_page == 'contacts' %}active{% endif %}">Контакты</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+

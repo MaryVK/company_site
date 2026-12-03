@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Контакты — CardioNeuro Pulse{% endblock %}
+{% block content %}
+    <h1>Контакты</h1>
+    <div class="card-grid">
+        <div class="info-card">
+            <h3>Клинический корпус</h3>
+            <p>г. Одесса, ул. Тенистая, 8 (кардио-нейро блок)</p>
+        </div>
+        <div class="info-card">
+            <h3>Регистратура и экстренная связь</h3>
+            <p>Телефон: +38 (048) 705-40-50<br>Email: info@cardioneuro.ua</p>
+        </div>
+    </div>
+    <div class="url-note">Текущий запрошенный путь: <b>{{ current_path }}</b> (раздел «Контакты» работает корректно).</div>
+{% endblock %}
