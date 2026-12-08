@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 def home(request):
     return render(request, 'home.html', {'active_page': 'home'})
@@ -71,3 +71,6 @@ def news_category(request, category):
         'current_path': request.path,
         'cat': categories.get(category)
     })
+
+def redirect_to_home(request, unmatched_path=None):
+    return redirect('home')
