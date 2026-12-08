@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ cat.title }} — CardioNeuro Pulse{% endblock %}
+{% block content %}
+    <h1>{{ cat.title }}</h1>
+    <p>{{ cat.desc }}</p>
+
+    <div class="card-grid">
+        <div class="info-card">
+            <h3>{{ cat.card_title }}</h3>
+            <p>{{ cat.card_text }}</p>
+        </div>
+    </div>
+{% endblock %}

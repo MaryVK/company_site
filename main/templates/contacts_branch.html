@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ branch.title }} — CardioNeuro Pulse{% endblock %}
+{% block content %}
+    <h1>{{ branch.title }}</h1>
+
+    <div class="nav-links" style="display: inline-flex; margin-bottom: 20px;">
+        <a href="{% url 'contacts_ukraine' %}"class="{% if 'ukraine' in current_path %}active{% endif %}">Украина (Одесса)</a>
+        <a href="{% url 'contacts_germany' %}" class="{% if 'germany' in current_path %}active{% endif %}">Германия</a>
+        <a href="{% url 'contacts_switzerland' %}" class="{% if 'switzerland' in current_path %}active{% endif %}">Швейцария</a>
+    </div>
+
+    <p>{{ branch.desc }}</p>
+
+    <div class="card-grid">
+        <div class="info-card">
+            <h3>Адрес клиники</h3>
+            <p>{{ branch.address }}</p>
+        </div>
+        <div class="info-card">
+            <h3>Регистратура и график</h3>
+            <p>Телефон: {{ branch.phone }}<br>{{ branch.hours }}</p>
+        </div>
+    </div>
+
+    <div class="url-note">
+        Текущий запрошенный путь: <b>{{ current_path }}</b>
+    </div>
+{% endblock %}

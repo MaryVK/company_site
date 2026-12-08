@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CardioNeuro Pulse — Центр кардиологии и нейрохирургии{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">
+               <span class="logo-icon">
+                   <svg viewBox="0 0 36 36" fill="none" xmlns="http://w3.org">
+                       <path class="pulse-line" d="M3 19H10L13.5 11L17.5 26L21.5 14L24.5 19H33" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                   </svg>
+               </span>
+               <span class="logo-text">CardioNeuro <span class="logo-accent">Pulse</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="{% if active_page == 'home' %}active{% endif %}">Главная</a>
+                <a href="{% url 'news' %}" class="{% if active_page == 'news' %}active{% endif %}">Новости</a>
+                <a href="{% url 'management' %}" class="{% if active_page == 'management' %}active{% endif %}">Руководство</a>
+                <a href="{% url 'about' %}" class="{% if active_page == 'about' %}active{% endif %}">О центре</a>
+                <a href="{% url 'contacts' %}" class="{% if active_page == 'contacts' %}active{% endif %}">Контакты</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+
