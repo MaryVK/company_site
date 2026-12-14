@@ -336,3 +336,77 @@ p {
     -webkit-text-fill-color: transparent;
     font-weight: 800;
 }
+
+
+
+.med-doc-card {
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: #b4bec7;
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.med-doc-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(15, 118, 110, 0.55);
+    box-shadow: 0 12px 26px rgba(2, 6, 23, 0.4);
+}
+
+.med-doc-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.16);
+}
+
+.med-cross {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f766e;
+    background: rgba(15, 118, 110, 0.16);
+    border: 1px solid rgba(15, 118, 110, 0.3);
+    flex-shrink: 0;
+}
+
+.med-doc-name {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.med-doc-role {
+    font-size: 0.9rem;
+    color: #0f766e;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.med-doc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.med-doc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    color: #0f172a;
+}
+
+.med-doc-item strong {
+    color: #0f172a;
+    font-weight: 700;
+}

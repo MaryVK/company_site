@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from .models import Employee
 
 def home(request):
     return render(request, 'home.html', {'active_page': 'home'})
@@ -14,40 +15,6 @@ def about(request):
 
 def contacts(request):
     return render(request, 'contacts.html', {'active_page': 'contacts', 'current_path': request.path})
-
-
-def contacts_branch(request, country):
-    branches = {
-        'ukraine': {
-            'title': 'Филиал в Украине (Одесса)',
-            'desc': 'Главный клинический центр интервенционной кардиологии и нейростимуляции.',
-            'address': 'г. Одесса, Приморский район, ул. Медицинская, 14',
-            'phone': '+38 (048) 700-12-34',
-            'hours': 'Пн–Сб: 08:00 – 20:00'
-        },
-
-        'germany': {
-            'title': 'Филиал в Германии (Берлин)',
-            'desc': 'Клиника интервенционной кардиоэлектрофизиологии и малоинвазивной хирургии.',
-            'address': 'Berlin, Charitéplatz 1',
-            'phone': '+49 30 450 50 12',
-            'hours': 'Пн–Пт: 08:00 – 19:00'
-        },
-
-        'switzerland': {
-            'title': 'Филиал в Швейцарии (Цюрих)',
-            'desc': 'Центр нейромодуляции, глубокой стимуляции мозга (DBS) и сосудистой микрохирургии.',
-            'address': 'Zürich, Rämistrasse 100',
-            'phone': '+41 44 255 11 11',
-            'hours': 'Пн–Пт: 08:30 – 18:30'
-        }
-    }
-
-    return render(request, 'contacts_branch.html', {
-        'active_page': 'contacts',
-        'current_path': request.path,
-        'branch': branches.get(country)
-    })
 
 
 
@@ -74,3 +41,85 @@ def news_category(request, category):
 
 def redirect_to_home(request, unmatched_path=None):
     return redirect('home')
+
+
+def contacts_branch(request, country):
+    ua_employees = [
+        Employee(name='Светлана', lastname='Карасёва', appointment='аритмолог', experience=25, salary=6100),
+        Employee(name='Георгий', lastname='Соколов', appointment='нейрохирург', experience=15, salary=6100),
+        Employee(name='Леонид', lastname='Пономарёв', appointment='нейрофизиолог', experience=30, salary=5400),
+        Employee(name='Виталий', lastname='Словухин', appointment='кардиохирург', experience=9, salary=7300),
+    ]
+
+    de_employees = [
+        Employee(name='Clara', lastname='Lindner', appointment='аритмолог', experience=25, salary=85000),
+        Employee(name='Maximilian', lastname='Adler', appointment='нейрохирург', experience=15, salary=87000),
+        Employee(name='Hannah', lastname='Rosenfeld', appointment='нейрофизиолог', experience=30, salary=82000),
+        Employee(name='Lukas', lastname='Berg', appointment='кардиохирург', experience=9, salary=90000),
+    ]
+
+    ch_employees = [
+        Employee(name='Sina', lastname='Meier', appointment='аритмолог', experience=25, salary=186200),
+        Employee(name='Nico', lastname='Keller', appointment='нейрохирург', experience=15, salary=192600),
+        Employee(name='Elena', lastname='Brunner', appointment='нейрофизиолог', experience=30, salary=171200),
+        Employee(name='Lukas', lastname='Frei', appointment='кардиохирург', experience=9, salary=203300),
+    ]
+
+    branches = {
+        'ukraine': {
+            'title': 'Украина (Одесса)',
+            'department': 'Кардио-нейро блок и эндоваскулярная хирургия',
+            'desc': 'Главный клинический центр интервенционной кардиологии, электрофизиологии и нейростимуляции.',
+            'address': 'г. Одесса, ул. Тенистая, 8',
+            'phone': '+38 (048) 705-40-50',
+            'email': 'ua@cardioneuro.ua',
+            'hours': 'Пн–Сб: 08:00 – 20:00',
+            'currency': 'EUR',
+            'staff': ua_employees,
+        },
+        'germany': {
+            'title': 'Германия (Мюнхен)',
+            'department': 'Центр сосудистой и функциональной нейрохирургии',
+            'desc': 'Европейский центр малоинвазивной хирургии сосудов головного мозга и имплантации кардиостимуляторов.',
+            'address': 'Maximilianstraße 34, 80539 München',
+            'phone': '+49 (89) 412-08-90',
+            'email': 'de@cardioneuro.eu',
+            'hours': 'Пн–Пт: 08:00 – 19:00',
+            'currency': 'EUR',
+            'staff': de_employees,
+        },
+        'switzerland': {
+            'title': 'Швейцария (Цюрих)',
+            'department': 'Институт нейромодуляции и сложной кардиоритмологии',
+            'desc': 'Исследовательский и клинический госпиталь высокоточной нейромодуляции и реконструктивной кардиохирургии.',
+            'address': 'Bahnhofstrasse 52, 8001 Zürich',
+            'phone': '+41 (44) 580-24-10',
+            'email': 'ch@cardioneuro.ch',
+            'hours': 'Пн–Сб: 07:30 – 19:30',
+            'currency': 'EUR',
+            'staff': ch_employees,
+        },
+    }
+
+    context = {
+        'active_page': 'contacts',
+        'current_path': request.path,
+        'selected_country': country,
+        'branch': branches.get(country),
+        'clinic': {
+            'name': 'CardioNeuro Pulse',
+            'specialization': 'Международный клинический центр интервенционной кардиологии и нейрохирургии',
+            'emergency_phone': '+38 (048) 705-40-50',
+            'email': 'info@cardioneuro.ua',
+            'is_24_7': True,
+            'founded_year': 2012,
+        },
+        'branches': branches,
+        'page_info': {
+            'section_title': 'Международные клинические центры и ведущие специалисты',
+            'subtitle': 'Мультидисциплинарные команды кардиохирургов, аритмологов и нейрохирургов',
+            'salary_note': 'Ежемесячный оклад указан в валюте Евро',
+        },
+    }
+
+    return render(request, 'contacts_branch.html', context)

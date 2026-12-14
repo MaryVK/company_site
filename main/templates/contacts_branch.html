@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
+{% load clinic_filters %}
 {% block title %}{{ branch.title }} — CardioNeuro Pulse{% endblock %}
 {% block content %}
     <h1>{{ branch.title }}</h1>
 
     <div class="nav-links" style="display: inline-flex; margin-bottom: 20px;">
-        <a href="{% url 'contacts_ukraine' %}"class="{% if 'ukraine' in current_path %}active{% endif %}">Украина (Одесса)</a>
+        <a href="{% url 'contacts_ukraine' %}" class="{% if 'ukraine' in current_path %}active{% endif %}">Украина (Одесса)</a>
         <a href="{% url 'contacts_germany' %}" class="{% if 'germany' in current_path %}active{% endif %}">Германия</a>
         <a href="{% url 'contacts_switzerland' %}" class="{% if 'switzerland' in current_path %}active{% endif %}">Швейцария</a>
     </div>
@@ -21,6 +22,44 @@
             <p>Телефон: {{ branch.phone }}<br>{{ branch.hours }}</p>
         </div>
     </div>
+
+    {% if branch.staff %}
+        {% with doctors=branch.staff %}
+            <section class="med-staff-section">
+                <div class="med-staff-header">
+                    <h3>Специалисты филиала ({{ doctors|length }})</h3>
+                    {% if page_info.salary_note %}
+                        <p class="med-staff-note">{{ page_info.salary_note }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="med-staff-grid">
+                    {% for doc in doctors %}
+                        <div class="med-doc-card">
+                            <div class="med-doc-head">
+                                <span class="med-cross" aria-hidden="true">+</span>
+                                <div>
+                                    <div class="med-doc-name">{{ doc.name }} {{ doc.lastname }}</div>
+                                    <div class="med-doc-role">{{ doc.appointment }}</div>
+                                </div>
+                            </div>
+
+                            <div class="med-doc-body">
+                                <div class="med-doc-item">
+                                    <span>Стаж работы</span>
+                                    <strong>{{ doc.experience|years_ru }}</strong>
+                                </div>
+                                <div class="med-doc-item">
+                                    <span>Оклад</span>
+                                    <strong>{{ doc.salary|format_salary }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endwith %}
+    {% endif %}
 
     <div class="url-note">
         Текущий запрошенный путь: <b>{{ current_path }}</b>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}CardioNeuro Pulse — Центр кардиологии и нейрохирургии{% endblock %}</title>
+    <title>{% block title %}{{clinic.name|default:"CardioNeuro Pulse"}} — Центр кардиологии и нейрохирургии{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
 </head>
 <body>
@@ -28,10 +28,27 @@
                 <a href="{% url 'diagnostics' %}" class="{% if active_page == 'diagnostics' %}active{% endif %}">Диагностика</a>
             </div>
         </nav>
+
+        {% if clinic %}
+            <div class="header-emergency">
+                {% if clinic.is_24_7 %}
+                    <span>24/7: {{ clinic.emergency_phone }}</span>
+                {% else %}
+                    <span>Тел.: {{ clinic.emergency_phone }}</span>
+                {% endif %}
+            </div>
+        {% endif %}
     </header>
     <main>
         {% block content %}{% endblock %}
     </main>
+
+    {% if clinic %}
+        <footer>
+            <p>{{ clinic.name }} — {{ clinic.specialization }}</p>
+            <p>Email: {{ clinic.email }}</p>
+        </footer>
+    {% endif %}
 </body>
 </html>
 
