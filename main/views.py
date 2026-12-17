@@ -1,5 +1,8 @@
 from django.shortcuts import render, redirect
+
+from services import models
 from .models import Employee
+
 
 def home(request):
     return render(request, 'home.html', {'active_page': 'home'})
@@ -123,3 +126,4 @@ def contacts_branch(request, country):
     }
 
     return render(request, 'contacts_branch.html', context)
+
