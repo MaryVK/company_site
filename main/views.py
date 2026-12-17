@@ -1,7 +1,139 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
 
 from services import models
-from .models import Employee
+from .models import Employee, Department, Equipment, PatientReview, ConsultationRequest, ClinicalTrial
+
+from django.contrib.auth.decorators import login_required
+
+def custom_admin(request):
+    if request.method == "POST":
+        action = request.POST.get('action')
+
+        if action == 'create_department':
+            Department.objects.create(
+                name=request.POST.get('name'),
+                code=request.POST.get('code'),
+                head_name=request.POST.get('head_name'),
+                beds_count=int(request.POST.get('beds_count')),
+            )
+            messages.success(request, "Отделение добавлено!")
+
+        elif action == 'update_department':
+            obj = get_object_or_404(Department, id=request.POST.get('item_id'))
+            obj.name = request.POST.get('name')
+            obj.code = request.POST.get('code')
+            obj.head_name = request.POST.get('head_name')
+            obj.beds_count = int(request.POST.get('beds_count'))
+            obj.save()
+            messages.success(request, f'Отделение "{obj.name}" обновлено!')
+
+        elif action == 'delete_department':
+            obj = get_object_or_404(Department, id=request.POST.get('item_id'))
+            obj.delete()
+            messages.success(request, 'Отделение удалено.')
+
+        elif action == 'create_equipment':
+            Equipment.objects.create(
+                title=request.POST.get('title'),
+                manufacturer=request.POST.get('manufacturer'),
+                branch_city=request.POST.get('branch_city'),
+                install_year=int(request.POST.get('install_year'))
+            )
+            messages.success(request, 'Оборудование добавлено в реестр!')
+
+        elif action == 'update_equipment':
+            obj = get_object_or_404(Equipment, id=request.POST.get('item_id'))
+            obj.title = request.POST.get('title')
+            obj.manufacturer = request.POST.get('manufacturer')
+            obj.branch_city = request.POST.get('branch_city')
+            obj.install_year = int(request.POST.get('install_year'))
+            obj.save()
+            messages.success(request, f'Оборудование "{obj.title}" обновлено!')
+
+        elif action == 'delete_equipment':
+            obj = get_object_or_404(Equipment, id=request.POST.get('item_id'))
+            obj.delete()
+            messages.success(request, 'Оборудование удалено.')
+
+        elif action == 'create_review':
+            PatientReview.objects.create(
+                author_name=request.POST.get('author_name'),
+                country=request.POST.get('country'),
+                rating=int(request.POST.get('rating')),
+                comment=request.POST.get('comment')
+            )
+            messages.success(request, 'Отзыв пациента опубликован!')
+
+        elif action == 'update_review':
+            obj = get_object_or_404(PatientReview, id=request.POST.get('item_id'))
+            obj.author_name = request.POST.get('author_name')
+            obj.country = request.POST.get('country')
+            obj.rating = int(request.POST.get('rating'))
+            obj.comment = request.POST.get('comment')
+            obj.save()
+            messages.success(request, f'Отзыв от "{obj.author_name}" обновлён!')
+
+        elif action == 'delete_review':
+            obj = get_object_or_404(PatientReview, id=request.POST.get('item_id'))
+            obj.delete()
+            messages.success(request, 'Отзыв удалён.')
+
+        elif action == 'create_request':
+            ConsultationRequest.objects.create(
+                patient_name=request.POST.get('patient_name'),
+                phone=request.POST.get('phone'),
+                branch_city=request.POST.get('branch_city'),
+                problem=request.POST.get('problem')
+            )
+            messages.success(request, 'Заявка на консультацию зарегистрирована!')
+
+        elif action == 'update_request':
+            obj = get_object_or_404(ConsultationRequest, id=request.POST.get('item_id'))
+            obj.patient_name = request.POST.get('patient_name')
+            obj.phone = request.POST.get('phone')
+            obj.branch_city = request.POST.get('branch_city')
+            obj.problem = request.POST.get('problem')
+            obj.save()
+            messages.success(request, f'Заявка пациента "{obj.patient_name}" обновлена!')
+
+        elif action == 'delete_request':
+            obj = get_object_or_404(ConsultationRequest, id=request.POST.get('item_id'))
+            obj.delete()
+            messages.success(request, 'Заявка удалена.')
+
+        elif action == 'create_trial':
+            ClinicalTrial.objects.create(
+                title=request.POST.get('title'),
+                direction=request.POST.get('direction'),
+                lead_doctor=request.POST.get('lead_doctor'),
+                patients_limit=int(request.POST.get('patients_limit'))
+            )
+            messages.success(request, 'Клиническое исследование добавлено!')
+
+        elif action == 'update_trial':
+            obj = get_object_or_404(ClinicalTrial, id=request.POST.get('item_id'))
+            obj.title = request.POST.get('title')
+            obj.direction = request.POST.get('direction')
+            obj.lead_doctor = request.POST.get('lead_doctor')
+            obj.patients_limit = int(request.POST.get('patients_limit'))
+            obj.save()
+            messages.success(request, f'Исследование «{obj.title}» обновлено!')
+
+        elif action == 'delete_trial':
+            obj = get_object_or_404(ClinicalTrial, id=request.POST.get('item_id'))
+            obj.delete()
+            messages.success(request, 'Исследование удалено.')
+
+        return redirect('custom_admin')
+
+    return render(request, 'custom_admin.html', {
+        'departments': Department.objects.all().order_by('-id'),
+        'equipments': Equipment.objects.all().order_by('-id'),
+        'reviews': PatientReview.objects.all().order_by('-id'),
+        'requests': ConsultationRequest.objects.all().order_by('-id'),
+        'trials': ClinicalTrial.objects.all().order_by('-id'),
+    })
 
 
 def home(request):

@@ -20,5 +20,6 @@ urlpatterns = [
     path('contacts/ukraine/', views.contacts_branch, {'country': 'ukraine'}, name='contacts_ukraine'),
     path('contacts/germany/', views.contacts_branch, {'country': 'germany'}, name='contacts_germany'),
     path('contacts/switzerland/', views.contacts_branch, {'country': 'switzerland'}, name='contacts_switzerland'),
+    path('panel/', views.custom_admin, name='custom_admin'),
 ]
 

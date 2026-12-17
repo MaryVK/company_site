@@ -1,0 +1,657 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ-панель | CardioNeuro Pulse</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: rgb(130 160 175 / 0.87);
+    color: #e2e8f0;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background: #060e17;
+    border-right: 1px solid #1e293b;
+    color: white;
+    position: fixed;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    padding: 10px;
+    color: #f8fafc;
+}
+
+.logo span {
+    color: #0ea5e9;
+}
+
+.sidebar a {
+    display: block;
+    color: #94a3b8;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #0c4a6e;
+    color: #ffffff;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #f8fafc;
+}
+
+.header p {
+    color: #94a3b8;
+    margin-top: 6px;
+}
+
+.header strong {
+    background: #0284c7;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* Карточки статистики — в стиле карточек врачей со скриншота */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    background: #cbd5e1;
+    color: #0f172a;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.stat h3 {
+    color: #334155;
+    font-size: 13px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat strong {
+    font-size: 30px;
+    color: #0e7490;
+}
+
+
+.section {
+    background: #cbd5e1;
+    color: #0f172a;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    scroll-margin-top: 20px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    font-size: 21px;
+    color: #0f172a;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px 14px;
+    background: #e2e8f0;
+    color: #0f172a;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    background: #f1f5f9;
+    border-color: #0284c7;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.add {
+    background: #0284c7;
+    color: white;
+}
+
+.add:hover {
+    background: #0369a1;
+}
+
+.edit {
+    background: rgb(165 145 205 / 0.93);
+    color: white;
+}
+
+.edit:hover {
+    background: #b45309;
+}
+
+.delete {
+    background: #ca7e7e;
+    color: white;
+}
+
+.delete:hover {
+    background: #b91c1c;
+}
+
+.save {
+    background: #0e7490;
+    color: white;
+    margin-top: 10px;
+}
+
+.cancel {
+    background: #475569;
+    color: white;
+    margin-top: 10px;
+    margin-left: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid #94a3b8;
+    color: #0f172a;
+}
+
+th {
+    background: #b8c4d4;
+    color: #1e293b;
+    font-weight: bold;
+}
+
+tr:hover td {
+    background: #d8e1ec;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+}
+
+.alert {
+    padding: 15px;
+    background: #0e7490;
+    color: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.edit-form {
+    display: none;
+    background: #b8c4d4;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.empty {
+    color: #475569;
+    padding: 15px;
+    font-style: italic;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .main {
+        padding: 15px;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+    .main {
+        margin-left: 0;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .section {
+        overflow-x: auto;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Cardio<span>Neuro</span></div>
+
+    <a href="#dashboard">📊 Главная</a>
+    <a href="#departments">🏥 Отделения</a>
+    <a href="#equipment">🩺 Оборудование</a>
+    <a href="#reviews">⭐ Отзывы</a>
+    <a href="#requests">📩 Заявки</a>
+    <a href="#trials">🔬 Исследования</a>
+    <a href="/">← На сайт</a>
+</aside>
+
+<main class="main">
+
+<div class="header" id="dashboard">
+    <div>
+        <h1>Панель администратора</h1>
+        <p>Управление клиникой CardioNeuro Pulse</p>
+    </div>
+    <strong>Администратор</strong>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="stats">
+    <div class="stat">
+        <h3>Отделения</h3>
+        <strong>{{ departments|length }}</strong>
+    </div>
+    <div class="stat">
+        <h3>Оборудование</h3>
+        <strong>{{ equipments|length }}</strong>
+    </div>
+    <div class="stat">
+        <h3>Отзывы</h3>
+        <strong>{{ reviews|length }}</strong>
+    </div>
+    <div class="stat">
+        <h3>Заявки</h3>
+        <strong>{{ requests|length }}</strong>
+    </div>
+    <div class="stat">
+        <h3>Исследования</h3>
+        <strong>{{ trials|length }}</strong>
+    </div>
+</div>
+
+{% comment %} ОТДЕЛЕНИЯ {% endcomment %}
+<section class="section" id="departments">
+<h2>🏥 Управление отделениями</h2>
+
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="create_department">
+
+<div class="form-grid">
+<input name="name" placeholder="Название отделения" required>
+<input name="code" placeholder="Код отделения" required>
+<input name="head_name" placeholder="Заведующий" required>
+<input type="number" name="beds_count" placeholder="Кількість ліжок" min="0" required>
+</div>
+<button class="add">+ Добавить отделение</button>
+</form>
+
+<table>
+<tr><th>ID</th><th>Название</th><th>Код</th><th>Заведующий</th><th>Кровати</th><th>Действия</th></tr>
+
+{% for item in departments %}
+<tr>
+<td>{{ item.id }}</td>
+<td>{{ item.name }}</td>
+<td>{{ item.code }}</td>
+<td>{{ item.head_name }}</td>
+<td>{{ item.beds_count }}</td>
+<td>
+<div class="actions">
+<button type="button" class="edit" onclick="toggleEdit('dep{{ item.id }}')">Изменить</button>
+<form method="POST" onsubmit="return confirm('Удалить отделение?')">
+{% csrf_token %}
+<input type="hidden" name="action" value="delete_department">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<button class="delete">Удалить</button>
+</form>
+</div>
+</td>
+</tr>
+<tr id="dep{{ item.id }}" class="edit-form">
+<td colspan="6">
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="update_department">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<div class="form-grid">
+<input name="name" value="{{ item.name }}" required>
+<input name="code" value="{{ item.code }}" required>
+<input name="head_name" value="{{ item.head_name }}" required>
+<input type="number" name="beds_count" value="{{ item.beds_count }}" min="0" required>
+</div>
+<button class="save">Сохранить</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="empty">Записей пока что нет</td></tr>
+{% endfor %}
+</table>
+</section>
+
+{% comment %} ОБОРУДОВАНИЕ {% endcomment %}
+<section class="section" id="equipment">
+<h2>🩺 Регистр оборудования</h2>
+
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="create_equipment">
+<div class="form-grid">
+<input name="title" placeholder="Название оборудования" required>
+<input name="manufacturer" placeholder="Производитель" required>
+<input name="branch_city" placeholder="Город филии" required>
+<input type="number" name="install_year" placeholder="Год установления" min="1900" max="2100" required>
+</div>
+<button class="add">+ Добавить оборудование</button>
+</form>
+
+<table>
+<tr><th>ID</th><th>Название</th><th>Производитель</th><th>Місто</th><th>Год</th><th>Действия</th></tr>
+{% for item in equipments %}
+<tr>
+<td>{{ item.id }}</td>
+<td>{{ item.title }}</td>
+<td>{{ item.manufacturer }}</td>
+<td>{{ item.branch_city }}</td>
+<td>{{ item.install_year }}</td>
+<td>
+<div class="actions">
+<button type="button" class="edit" onclick="toggleEdit('eq{{ item.id }}')">Изменить</button>
+<form method="POST" onsubmit="return confirm('Удалить оборудование?')">
+{% csrf_token %}
+<input type="hidden" name="action" value="delete_equipment">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<button class="delete">Удалить</button>
+</form>
+</div>
+</td>
+</tr>
+<tr id="eq{{ item.id }}" class="edit-form">
+<td colspan="6">
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="update_equipment">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<div class="form-grid">
+<input name="title" value="{{ item.title }}" required>
+<input name="manufacturer" value="{{ item.manufacturer }}" required>
+<input name="branch_city" value="{{ item.branch_city }}" required>
+<input type="number" name="install_year" value="{{ item.install_year }}" min="1900" max="2100" required>
+</div>
+<button class="save">Сохранить</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="empty">Записей пока что нет</td></tr>
+{% endfor %}
+</table>
+</section>
+
+{% comment %} ОТЗЫВЫ {% endcomment %}
+<section class="section" id="reviews">
+<h2>⭐ Отзывы пациентов</h2>
+
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="create_review">
+<div class="form-grid">
+<input name="author_name" placeholder="Имя пациента" required>
+<input name="country" placeholder="Страна" required>
+<input type="number" name="rating" placeholder="Оцінка 1-5" min="1" max="5" required>
+<textarea name="comment" placeholder="Текст відгуку" required></textarea>
+</div>
+<button class="add">+ Добавить отзыв</button>
+</form>
+
+<table>
+<tr><th>ID</th><th>Автор</th><th>Страна</th><th>Оценка</th><th>Комментарий</th><th>Действия</th></tr>
+{% for item in reviews %}
+<tr>
+<td>{{ item.id }}</td>
+<td>{{ item.author_name }}</td>
+<td>{{ item.country }}</td>
+<td>{{ item.rating }}/5</td>
+<td>{{ item.comment }}</td>
+<td>
+<div class="actions">
+<button type="button" class="edit" onclick="toggleEdit('rev{{ item.id }}')">Изменить</button>
+<form method="POST" onsubmit="return confirm('Удалить отзыв?')">
+{% csrf_token %}
+<input type="hidden" name="action" value="delete_review">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<button class="delete">Удалить</button>
+</form>
+</div>
+</td>
+</tr>
+<tr id="rev{{ item.id }}" class="edit-form">
+<td colspan="6">
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="update_review">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<div class="form-grid">
+<input name="author_name" value="{{ item.author_name }}" required>
+<input name="country" value="{{ item.country }}" required>
+<input type="number" name="rating" value="{{ item.rating }}" min="1" max="5" required>
+<textarea name="comment" required>{{ item.comment }}</textarea>
+</div>
+<button class="save">Сохранить</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="empty">Отзывов пока что нет</td></tr>
+{% endfor %}
+</table>
+</section>
+
+{% comment %} ЗАЯВКИ {% endcomment %}
+<section class="section" id="requests">
+<h2>📩 Заявки на консультацию</h2>
+
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="create_request">
+<div class="form-grid">
+<input name="patient_name" placeholder="Имя пациента" required>
+<input name="phone" placeholder="Телефон" required>
+<input name="branch_city" placeholder="Город филии" required>
+<textarea name="problem" placeholder="Описание проблемы" required></textarea>
+</div>
+<button class="add">+ Добавить заявку</button>
+</form>
+
+<table>
+<tr><th>ID</th><th>Пациент</th><th>Телефон</th><th>Город</th><th>Проблема</th><th>Действия</th></tr>
+{% for item in requests %}
+<tr>
+<td>{{ item.id }}</td>
+<td>{{ item.patient_name }}</td>
+<td>{{ item.phone }}</td>
+<td>{{ item.branch_city }}</td>
+<td>{{ item.problem }}</td>
+<td>
+<div class="actions">
+<button type="button" class="edit" onclick="toggleEdit('req{{ item.id }}')">Изменить</button>
+<form method="POST" onsubmit="return confirm('Удалить заявку?')">
+{% csrf_token %}
+<input type="hidden" name="action" value="delete_request">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<button class="delete">Удалить</button>
+</form>
+</div>
+</td>
+</tr>
+<tr id="req{{ item.id }}" class="edit-form">
+<td colspan="6">
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="update_request">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<div class="form-grid">
+<input name="patient_name" value="{{ item.patient_name }}" required>
+<input name="phone" value="{{ item.phone }}" required>
+<input name="branch_city" value="{{ item.branch_city }}" required>
+<textarea name="problem" required>{{ item.problem }}</textarea>
+</div>
+<button class="save">Сохранить</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="empty">Заявок пока что нет</td></tr>
+{% endfor %}
+</table>
+</section>
+
+{% comment %} ИССЛЕДОВАНИЯ {% endcomment %}
+<section class="section" id="trials">
+<h2>🔬 Клинические исследования</h2>
+
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="create_trial">
+<div class="form-grid">
+<input name="title" placeholder="Название исследования" required>
+<input name="direction" placeholder="Направление" required>
+<input name="lead_doctor" placeholder="Проводной врач" required>
+<input type="number" name="patients_limit" placeholder="Лимит пациентов" min="0" required>
+</div>
+<button class="add">+ Добавить исследование</button>
+</form>
+
+<table>
+<tr><th>ID</th><th>Название</th><th>Направление</th><th>Врач</th><th>Лимит пациентов</th><th>Действия</th></tr>
+{% for item in trials %}
+<tr>
+<td>{{ item.id }}</td>
+<td>{{ item.title }}</td>
+<td>{{ item.direction }}</td>
+<td>{{ item.lead_doctor }}</td>
+<td>{{ item.patients_limit }}</td>
+<td>
+<div class="actions">
+<button type="button" class="edit" onclick="toggleEdit('tr{{ item.id }}')">Изменить</button>
+<form method="POST" onsubmit="return confirm('Удалить исследования?')">
+{% csrf_token %}
+<input type="hidden" name="action" value="delete_trial">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<button class="delete">Удалить</button>
+</form>
+</div>
+</td>
+</tr>
+<tr id="tr{{ item.id }}" class="edit-form">
+<td colspan="6">
+<form method="POST">
+{% csrf_token %}
+<input type="hidden" name="action" value="update_trial">
+<input type="hidden" name="item_id" value="{{ item.id }}">
+<div class="form-grid">
+<input name="title" value="{{ item.title }}" required>
+<input name="direction" value="{{ item.direction }}" required>
+<input name="lead_doctor" value="{{ item.lead_doctor }}" required>
+<input type="number" name="patients_limit" value="{{ item.patients_limit }}" min="0" required>
+</div>
+<button class="save">Сохранить</button>
+</form>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="empty">Исследований пока что нет</td></tr>
+{% endfor %}
+</table>
+</section>
+
+</main>
+
+<script>
+function toggleEdit(id) {
+    const element = document.getElementById(id);
+    element.style.display =
+        element.style.display === 'table-row' ? 'none' : 'table-row';
+}
+</script>
+
+</body>
+</html>
