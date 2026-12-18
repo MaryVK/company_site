@@ -8,6 +8,67 @@ from rest_framework.decorators import api_view
 from django.http import JsonResponse
 from rest_framework.response import Response
 
+USERS_DB = {}
+
+# если польз-ль уже авторизован, то пускаю на главную страницу
+
+def login_view(request):
+    if request.session.get('user_login'):
+        return redirect('home')
+
+    error = None
+    if request.method == 'POST':
+        login = request.POST.get('login', '').strip()
+        password = request.POST.get('password', '')
+
+
+        user = USERS_DB.get(login)
+        if user and user['password'] == password:
+            request.session['user_login'] = login
+            return redirect('home')
+        else:
+            error = 'Неверный логин или пароль'
+    return render(request, 'main/login.html', {'error': error})
+
+def register_view(request):
+    if request.session.get == 'user_login':
+        return redirect('home')
+
+    error = None
+
+    if request.method == 'POST':
+        login = request.POST.get('login', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        password_confirm = request.POST.get('password_confirm', '')
+
+        if not login or not email or not password:
+            error = 'Все поля должны быть заполнены'
+        elif login in USERS_DB:
+            error = 'Такой логин уже занят'
+        elif password != password_confirm:
+            error = 'Пароли не совпадают'
+        else:
+            USERS_DB[login] = {
+                'email': email,
+                'password': password,
+            }
+            request.session['user_login'] = login
+            return redirect('home')
+    return render(request, 'main/register.html', {'error': error})
+
+
+def logout_view(request):
+    request.session.pop('user_login', None)
+    return redirect('login')
+
+
+def home(request):
+    user_login = request.session.get('user_login', None)
+    if not user_login:
+        return redirect('login')
+
+    return render(request, 'home.html', {'user_login' : user_login})
 
 @api_view(['GET'])
 def api_diagnostics_list(request):
@@ -148,8 +209,6 @@ def custom_admin(request):
     })
 
 
-def home(request):
-    return render(request, 'home.html', {'active_page': 'home'})
 
 def news(request):
     return render(request, 'news.html', {'active_page': 'news', 'current_path': request.path})

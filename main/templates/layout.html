@@ -1,0 +1,8 @@
+<header>
+    {% if request.session.user_login %}
+        <div class="user-panel">
+            <span>Добрый день, {{ request.session.user_login }}!</span>
+            <a href="{% url 'logout' %}" style="margin-left: 15px; color: red;">Выйти</a>
+        </div>
+    {% endif %}
+</header>

@@ -9,27 +9,36 @@
 </head>
 <body>
     <header>
-        <nav>
-            <a href="/" class="logo">
-               <span class="logo-icon">
-                   <svg viewBox="0 0 36 36" fill="none" xmlns="http://w3.org">
-                       <path class="pulse-line" d="M3 19H10L13.5 11L17.5 26L21.5 14L24.5 19H33" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                   </svg>
-               </span>
-               <span class="logo-text">CardioNeuro <span class="logo-accent">Pulse</span></span>
-            </a>
+                <nav style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <a href="/" class="logo">
+                   <span class="logo-icon">
+                       <svg viewBox="0 0 36 36" fill="none" xmlns="http://w3.org">
+                           <path class="pulse-line" d="M3 19H10L13.5 11L17.5 26L21.5 14L24.5 19H33" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                       </svg>
+                   </span>
+                   <span class="logo-text">CardioNeuro <span class="logo-accent">Pulse</span></span>
+                </a>
 
-            <div class="nav-links">
-                <a href="{% url 'home' %}" class="{% if active_page == 'home' %}active{% endif %}">Главная</a>
-                <a href="{% url 'news' %}" class="{% if active_page == 'news' %}active{% endif %}">Новости</a>
-                <a href="{% url 'management' %}" class="{% if active_page == 'management' %}active{% endif %}">Руководство</a>
-                <a href="{% url 'about' %}" class="{% if active_page == 'about' %}active{% endif %}">О центре</a>
-                <a href="{% url 'contacts' %}" class="{% if active_page == 'contacts' %}active{% endif %}">Контакты</a>
-                <a href="{% url 'diagnostics' %}" class="{% if active_page == 'diagnostics' %}active{% endif %}">Диагностика</a>
-                <a href="{% url 'custom_admin' %}" class="nav-link">Админ-панель</a>
-
+                <div class="nav-links">
+                    <a href="{% url 'home' %}" class="{% if active_page == 'home' %}active{% endif %}">Главная</a>
+                    <a href="{% url 'news' %}" class="{% if active_page == 'news' %}active{% endif %}">Новости</a>
+                    <a href="{% url 'management' %}" class="{% if active_page == 'management' %}active{% endif %}">Руководство</a>
+                    <a href="{% url 'about' %}" class="{% if active_page == 'about' %}active{% endif %}">О центре</a>
+                    <a href="{% url 'contacts' %}" class="{% if active_page == 'contacts' %}active{% endif %}">Контакты</a>
+                    <a href="{% url 'diagnostics' %}" class="{% if active_page == 'diagnostics' %}active{% endif %}">Диагностика</a>
+                    <a href="{% url 'custom_admin' %}" class="nav-link">Админ-панель</a>
+                </div>
             </div>
+
+            {% if request.session.user_login %}
+                <div class="user-panel" style="display: flex; align-items: center; gap: 14px; font-size: 14px;">
+                    <span style="color: #e2e8f0;">Добрый день, <strong style="color: #38bdf8;">{{ request.session.user_login }}</strong>!</span>
+                    <a href="{% url 'logout' %}" style="padding: 6px 14px; background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 6px; text-decoration: none; font-weight: 600;">Выйти</a>
+                </div>
+            {% endif %}
         </nav>
+
 
         {% if clinic %}
             <div class="header-emergency">
