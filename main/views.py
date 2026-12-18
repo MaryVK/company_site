@@ -3,8 +3,20 @@ from django.contrib import messages
 
 from services import models
 from .models import Employee, Department, Equipment, PatientReview, ConsultationRequest, ClinicalTrial
-
 from django.contrib.auth.decorators import login_required
+from rest_framework.decorators import api_view
+from django.http import JsonResponse
+from rest_framework.response import Response
+
+
+@api_view(['GET'])
+def api_diagnostics_list(request):
+    data = [
+        {"id": 1, "title": "Электрокардиограмма (ЭКГ)", "price": 450},
+        {"id": 2, "title": "Электроэнцелофалограмма (ЭЭГ)", "price": 800},
+        {"id": 3, "title": "УЗИ сосудов и шеи", "price": 950},
+    ]
+    return JsonResponse(data, safe = False)
 
 def custom_admin(request):
     if request.method == "POST":
